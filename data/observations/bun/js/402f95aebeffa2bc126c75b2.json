@@ -1,0 +1,47 @@
+{
+  "case_id": "153571c54366a2a6625c4927",
+  "evidence": [
+    {
+      "count": 5,
+      "tlsAlpn": "http/1.1",
+      "tlsCipher": "TLS_AES_256_GCM_SHA384",
+      "tlsClientCiphersSha1": "z756bn+x21PiebYy319nCdFpEYo=",
+      "tlsClientExtensionsSha1": "eRqbjPzFMDjRutTL3FMxCPCnVgM=",
+      "tlsClientExtensionsSha1Le": "E4UokdXVmpLUwNHAc8bMobbnf2k=",
+      "tlsClientHelloLength": 1502,
+      "tlsVersion": "TLSv1.3"
+    }
+  ],
+  "evidence_truncated": false,
+  "identity": {
+    "client": "js",
+    "client_version": "stdlib",
+    "environment": {
+      "arch": "x64",
+      "capture_profile": "local-docker-ubuntu2404-v1",
+      "dependencies": {},
+      "os": "linux",
+      "runtime_resolved_version": "1.5.0",
+      "tls_backend": {
+        "name": "BoringSSL",
+        "version": "bundled"
+      }
+    },
+    "language": "bun",
+    "platform": "linux-x86_64",
+    "revision": "1",
+    "runner": "ubuntu-24.04",
+    "runtime_version": "1.5.0",
+    "target": "bun-js",
+    "verify": false
+  },
+  "observations": [
+    {
+      "tlsClientCiphersSha1": "z756bn+x21PiebYy319nCdFpEYo=",
+      "tlsClientExtensionsSha1": "eRqbjPzFMDjRutTL3FMxCPCnVgM=",
+      "tlsClientExtensionsSha1Le": "E4UokdXVmpLUwNHAc8bMobbnf2k="
+    }
+  ],
+  "record_id": "402f95aebeffa2bc126c75b2",
+  "schema_version": 1
+}
