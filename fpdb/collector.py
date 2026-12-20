@@ -3,11 +3,14 @@ from __future__ import annotations
 
 import errno
 import json
+import gzip
 import logging
 import os
 import shutil
 import subprocess
 import sys
+import tarfile
+import zlib
 from pathlib import Path
 from typing import cast
 
@@ -28,6 +31,69 @@ def _command(template: object, replacements: dict[str, str]) -> list[str]:
         return [part.format_map(replacements) for part in cast(list[str], parts)]
     except (ValueError, KeyError) as exc:
         raise DataError(f"Invalid adapter command placeholder: {exc}") from exc
+
+
+def _prepare(command: list[str], root: Path, case_id: str, environment: dict[str, str],
+             timeout: int, stdin: str | None = None) -> bool:
+    for trial in range(2):
+        try:
+            prepared = subprocess.run(command, input=stdin, cwd=root, env=environment,
+                                      capture_output=True, text=True, timeout=timeout, check=False)
+            if prepared.returncode:
+                raise DataError(f"prepare exited {prepared.returncode}: {prepared.stderr[-1000:]}")
+            return True
+        except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+            log.warning("case=%s prepare attempt=%d failed: %s", case_id, trial + 1, exc)
+    return False
+
+
+def _restore_npm_archive(archive: Path, prefix: Path, case_id: str) -> bool:
+    modules = prefix / "node_modules"
+    try:
+        source = archive.open("rb")
+    except FileNotFoundError:
+        return False
+    try:
+        with source, tarfile.open(fileobj=source, mode="r:gz") as package:
+            package.extractall(prefix, filter="data")
+        if not modules.is_dir():
+            raise tarfile.ReadError("Archive is missing node_modules")
+    except (tarfile.TarError, gzip.BadGzipFile, EOFError, zlib.error) as exc:
+        log.warning("case=%s unreadable npm cache %s: %s", case_id, archive, exc)
+        if modules.is_dir():
+            shutil.rmtree(modules)
+        return False
+    return True
+
+
+def _prepare_cached_npm(command: list[str], root: Path, case: Case, environment: dict[str, str],
+                        timeout: int, cache_root: Path) -> bool:
+    # Restore into the Docker runner's private probe root. An archive allows
+    # sequential reads from the host mount and preserves npm's relative bin links.
+    import fcntl
+
+    prefix = root / command[command.index("--prefix") + 1]
+    key = digest([case["runner"], case["platform"], case["runtime_version"], command])
+    bucket = cache_root / key[:2]
+    archive = bucket / (key + ".tar.gz")
+    if _restore_npm_archive(archive, prefix, case["id"]):
+        return True
+    bucket.mkdir(parents=True, exist_ok=True)
+    with (bucket / (key + ".lock")).open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if _restore_npm_archive(archive, prefix, case["id"]):
+            return True
+        archive.unlink(missing_ok=True)
+        if not _prepare(command, root, case["id"], environment, timeout):
+            return False
+        temporary = bucket / (key + ".tmp")
+        try:
+            with tarfile.open(temporary, "w:gz", compresslevel=1) as package:
+                package.add(prefix / "node_modules", arcname="node_modules")
+            temporary.replace(archive)
+        finally:
+            temporary.unlink(missing_ok=True)
+    return True
 
 
 def _node_cli_entry(command: list[str], root: Path) -> list[str] | None:
@@ -265,17 +331,14 @@ def collect(root: Path, case: Case) -> Record | None:
             # Building a shared SDK on a bind mount plus waiting for its lock
             # can exceed 25 minutes. Do not repeatedly restart that exact build.
             prepare_timeout = max(prepare_timeout, 3600)
-        for trial in range(2):
-            try:
-                prepared = subprocess.run(prepare_command, input=prepare_input,
-                                          cwd=root, env=runtime_env, capture_output=True, text=True,
-                                          timeout=prepare_timeout, check=False)
-                if prepared.returncode:
-                    raise DataError(f"prepare exited {prepared.returncode}: {prepared.stderr[-1000:]}")
-                break
-            except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
-                log.warning("case=%s prepare attempt=%d failed: %s", case["id"], trial + 1, exc)
+        npm_cache = runtime_env.get("FPDB_NPM_INSTALL_CACHE_DIR")
+        if npm_cache and prepare_command[:2] == ["npm", "install"] and "--prefix" in prepare_command:
+            prepared_ok = _prepare_cached_npm(prepare_command, root, case, runtime_env,
+                                             prepare_timeout, Path(npm_cache))
         else:
+            prepared_ok = _prepare(prepare_command, root, case["id"], runtime_env,
+                                   prepare_timeout, prepare_input)
+        if not prepared_ok:
             return None
 
     command = _command(adapter["probe"], replacements)

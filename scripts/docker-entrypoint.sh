@@ -25,7 +25,7 @@ if [[ "$ready" != 1 ]]; then
 fi
 # The host checkout and caches remain owned by the invoking user.
 install -d -o "$FPDB_UID" -g "$FPDB_GID" /repo/.fpdb-local /cache/build \
-  /cache/home /cache/node /cache/lua /cache/uv-cache /cache/uv-python /cache/runner-temp \
+  /cache/home /cache/node /cache/node-packages /cache/lua /cache/uv-cache /cache/uv-python /cache/runner-temp \
   /cache/mise /cache/runtimes /cache/mise-cache /cache/mise-config /cache/mise-state \
   /cache/cargo /cache/rustup /cache/dotnet /cache/gems /cache/php /cache/go-build /cache/go-mod /cache/cargo-target /cache/version-metadata
 export HOME=/cache/home

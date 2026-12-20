@@ -35,6 +35,7 @@ from fpdb.core import json_object
 from fpdb.schema import Case, Target
 STATE = ROOT / '.fpdb-local'
 NODE_BASE = Path('/cache/node')
+NPM_INSTALL_CACHE = Path('/cache/node-packages')
 _LOCKS: dict[str, Lock] = {}
 _LOCKS_GUARD = Lock()
 
@@ -46,8 +47,8 @@ def resource_lock(key: str) -> Lock:
 
 
 def probe_lock(target: Target, case: Case) -> ContextManager[object]:
-    # npm --prefix overwrites a shared node_modules tree; hold the lock through
-    # both installation AND the TLS probe so package versions cannot change.
+    # Adapters that run in the shared checkout must keep their prefix stable
+    # through installation and sampling.
     prepare = target['adapter'].get('prepare', [])
     if '--prefix' in prepare:
         index = prepare.index('--prefix') + 1
@@ -263,21 +264,24 @@ def collect_one(case: Case, target: Target, inbox: Path) -> bool:
     env = runtime_environment(case)
     # Explicit case identity is always verified again by fpdb.collector.
     env['FPDB_CASES_JSON'] = json.dumps([case], separators=(',', ':'))
-    with probe_lock(target, case), (
-        TemporaryDirectory(prefix='fpdb-undici-', dir='/tmp')
-        if target['id'] == 'node-undici' else nullcontext()
+    adapter = target['adapter']
+    prepare = adapter.get('prepare', [])
+    isolated_npm = (target['language'] == 'node' and prepare[:2] == ['npm', 'install']
+                    and '--prefix' in prepare)
+    with (nullcontext() if isolated_npm else probe_lock(target, case)), (
+        TemporaryDirectory(prefix='fpdb-npm-', dir='/tmp') if isolated_npm else nullcontext()
     ) as staging:
         probe_root = ROOT
         if staging is not None:
-            # Avoid bind-mount reads while Node loads Undici's modules.
             probe_root = Path(staging)
+            env['FPDB_NPM_INSTALL_CACHE_DIR'] = str(NPM_INSTALL_CACHE)
             shutil.copyfile(ROOT / 'config.json', probe_root / 'config.json')
             environments = ROOT / 'config.environments.json'
             if environments.is_file():
                 shutil.copyfile(environments, probe_root / environments.name)
-            probe = probe_root / 'clients/node/probe.cjs'
-            probe.parent.mkdir(parents=True)
-            shutil.copyfile(ROOT / 'clients/node/probe.cjs', probe)
+            probe = Path(adapter['probe'][1])
+            (probe_root / probe).parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / probe, probe_root / probe)
         code = subprocess.run([sys.executable, '-m', 'fpdb.cli', '--root', str(probe_root), 'collect',
                                '--cases-env', 'FPDB_CASES_JSON', '--output-dir', str(inbox)],
                               cwd=ROOT, env=env, check=False).returncode
