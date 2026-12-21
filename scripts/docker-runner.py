@@ -348,8 +348,8 @@ def main() -> int:
                 [t for t in targets if t['id'] == args.target])
     if not selected:
         parser.error('Supply --target or --all-supported (see --list-targets)')
-    if not 1 <= args.jobs <= 200 or not 1 <= args.max_cases <= 2000:
-        parser.error('--jobs must be 1..200 and --max-cases must be 1..2000')
+    if not 1 <= args.jobs <= 200 or not 1 <= args.max_cases <= 10000:
+        parser.error("--jobs must be 1..200 and --max-cases must be 1..10000")
     if not 1 <= args.parallel <= 16:
         parser.error('--parallel must be 1..16')
     if not 1 <= args.plan_parallel <= 64:
