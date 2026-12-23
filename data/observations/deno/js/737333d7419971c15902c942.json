@@ -1,0 +1,134 @@
+{
+  "case_id": "382fdf909367a9c3428e8ad9",
+  "evidence": [
+    {
+      "count": 1,
+      "tlsAlpn": "http/1.1",
+      "tlsCipher": "TLS_AES_256_GCM_SHA384",
+      "tlsClientCiphersSha1": "WUS9+h7TjVkF9aEouGuCEMjGQGA=",
+      "tlsClientExtensionsSha1": "JeID3MNSbBmn3SffzXtFtZc09YE=",
+      "tlsClientExtensionsSha1Le": "qiQ9O5azNAdDo8oZvINQ7pWnY+w=",
+      "tlsClientHelloLength": 1480,
+      "tlsVersion": "TLSv1.3"
+    },
+    {
+      "count": 1,
+      "tlsAlpn": "http/1.1",
+      "tlsCipher": "TLS_AES_256_GCM_SHA384",
+      "tlsClientCiphersSha1": "WUS9+h7TjVkF9aEouGuCEMjGQGA=",
+      "tlsClientExtensionsSha1": "NPPe6DDpb5H/by/qId3ujjgevGM=",
+      "tlsClientExtensionsSha1Le": "jGHUdHrt7ZAUXqIOVLJX34w6Sy8=",
+      "tlsClientHelloLength": 1480,
+      "tlsVersion": "TLSv1.3"
+    },
+    {
+      "count": 1,
+      "tlsAlpn": "http/1.1",
+      "tlsCipher": "TLS_AES_256_GCM_SHA384",
+      "tlsClientCiphersSha1": "WUS9+h7TjVkF9aEouGuCEMjGQGA=",
+      "tlsClientExtensionsSha1": "WzqDZ0v2vpkIaRfRdH+MRPEwyLw=",
+      "tlsClientExtensionsSha1Le": "IZ1M932UUFdhH1NQF5ynEZ61V4U=",
+      "tlsClientHelloLength": 1480,
+      "tlsVersion": "TLSv1.3"
+    },
+    {
+      "count": 1,
+      "tlsAlpn": "http/1.1",
+      "tlsCipher": "TLS_AES_256_GCM_SHA384",
+      "tlsClientCiphersSha1": "WUS9+h7TjVkF9aEouGuCEMjGQGA=",
+      "tlsClientExtensionsSha1": "YzVZqWPcuoCcI6MpqBcRBTUs3Sk=",
+      "tlsClientExtensionsSha1Le": "1Fow7gteSya8X8yhSwxcsn3v738=",
+      "tlsClientHelloLength": 1480,
+      "tlsVersion": "TLSv1.3"
+    },
+    {
+      "count": 1,
+      "tlsAlpn": "http/1.1",
+      "tlsCipher": "TLS_AES_256_GCM_SHA384",
+      "tlsClientCiphersSha1": "WUS9+h7TjVkF9aEouGuCEMjGQGA=",
+      "tlsClientExtensionsSha1": "hcF6+rVAK8bGgFkHMNd6TJsotyE=",
+      "tlsClientExtensionsSha1Le": "ou7J8/Om7WHgrmALz5aRLjSXTgw=",
+      "tlsClientHelloLength": 1480,
+      "tlsVersion": "TLSv1.3"
+    },
+    {
+      "count": 1,
+      "tlsAlpn": "http/1.1",
+      "tlsCipher": "TLS_AES_256_GCM_SHA384",
+      "tlsClientCiphersSha1": "WUS9+h7TjVkF9aEouGuCEMjGQGA=",
+      "tlsClientExtensionsSha1": "l4RcRwFHr6NYyy6Z8egGkUMsVhE=",
+      "tlsClientExtensionsSha1Le": "zii9Lztdd+kXGQUhv86fe4UnDZw=",
+      "tlsClientHelloLength": 1480,
+      "tlsVersion": "TLSv1.3"
+    },
+    {
+      "count": 1,
+      "tlsAlpn": "http/1.1",
+      "tlsCipher": "TLS_AES_256_GCM_SHA384",
+      "tlsClientCiphersSha1": "WUS9+h7TjVkF9aEouGuCEMjGQGA=",
+      "tlsClientExtensionsSha1": "lYKQlLX1yH4k5tnpeCK2MYL3jZ4=",
+      "tlsClientExtensionsSha1Le": "H0t88aT+1FfFFp9LyGl6Lb9GYiM=",
+      "tlsClientHelloLength": 1480,
+      "tlsVersion": "TLSv1.3"
+    },
+    {
+      "count": 1,
+      "tlsAlpn": "http/1.1",
+      "tlsCipher": "TLS_AES_256_GCM_SHA384",
+      "tlsClientCiphersSha1": "WUS9+h7TjVkF9aEouGuCEMjGQGA=",
+      "tlsClientExtensionsSha1": "uYEFTMjjaldPLxChKreT0bWDsMY=",
+      "tlsClientExtensionsSha1Le": "CqHrv9funEeOA3DB+g9CHcSzYyw=",
+      "tlsClientHelloLength": 1480,
+      "tlsVersion": "TLSv1.3"
+    },
+    {
+      "count": 1,
+      "tlsAlpn": "http/1.1",
+      "tlsCipher": "TLS_AES_256_GCM_SHA384",
+      "tlsClientCiphersSha1": "WUS9+h7TjVkF9aEouGuCEMjGQGA=",
+      "tlsClientExtensionsSha1": "vyoJnoGa6Ntcf1wGZkTh/fd6r3c=",
+      "tlsClientExtensionsSha1Le": "bThmC1RbpGIn0EQw5MGHP/BeVpc=",
+      "tlsClientHelloLength": 1480,
+      "tlsVersion": "TLSv1.3"
+    },
+    {
+      "count": 1,
+      "tlsAlpn": "http/1.1",
+      "tlsCipher": "TLS_AES_256_GCM_SHA384",
+      "tlsClientCiphersSha1": "WUS9+h7TjVkF9aEouGuCEMjGQGA=",
+      "tlsClientExtensionsSha1": "we+uYHvyNcrFeoeNXu3D6gjKFEs=",
+      "tlsClientExtensionsSha1Le": "J+TK/uUyQG5eqhg4/44ifrcXXK4=",
+      "tlsClientHelloLength": 1480,
+      "tlsVersion": "TLSv1.3"
+    }
+  ],
+  "evidence_truncated": false,
+  "identity": {
+    "client": "js",
+    "client_version": "stdlib",
+    "environment": {
+      "arch": "x86_64",
+      "capture_profile": "local-docker-ubuntu2404-v1",
+      "dependencies": {},
+      "os": "linux",
+      "runtime_resolved_version": "2.9.10",
+      "tls_backend": {
+        "name": "rustls",
+        "version": "bundled"
+      }
+    },
+    "language": "deno",
+    "platform": "linux-x86_64",
+    "revision": "1",
+    "runner": "ubuntu-24.04",
+    "runtime_version": "2.9.10",
+    "target": "deno-js"
+  },
+  "observations": [
+    {
+      "tlsClientCiphersSha1": "WUS9+h7TjVkF9aEouGuCEMjGQGA="
+    }
+  ],
+  "record_id": "737333d7419971c15902c942",
+  "schema_version": 1
+}
